@@ -611,7 +611,7 @@ const Chat = ({ onClose }: ChatProps) => {
   return (
     <aside className={styles.chat} aria-label="Chat">
       <header className={styles.header}>
-        <p className={styles.title}>CHAT</p>
+        <p className={styles.title}>CHAT - RAG Approach</p>
         <div className={styles.headerActions}>
           <button
             className={styles.iconButton}
