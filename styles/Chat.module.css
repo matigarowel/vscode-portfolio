@@ -32,6 +32,39 @@
   gap: 4px;
 }
 
+.tabs {
+  display: flex;
+  align-self: stretch;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0 8px;
+  color: color-mix(in srgb, var(--text-color) 62%, transparent);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tab:hover {
+  color: var(--text-color);
+  background: var(--explorer-hover-bg);
+}
+
+.activeTab {
+  border-bottom-color: var(--accent-color);
+  color: var(--text-color);
+}
+
 .mobileCloseButton {
   display: none;
 }
@@ -674,12 +707,474 @@
   line-height: 1.4;
 }
 
+.hitlTabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+}
+
+.hitlTab,
+.hitlTabActive {
+  flex: 0 0 auto;
+  min-height: 30px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 16%, transparent);
+  border-radius: 4px;
+  padding: 5px 8px;
+  color: var(--text-color);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.hitlTabActive {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+}
+
+.hitlStepNavigation {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hitlStepNavigation > span {
+  color: color-mix(in srgb, var(--text-color) 65%, transparent);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
 .disclaimer {
   padding: 8px 12px;
   color: color-mix(in srgb, var(--text-color) 58%, transparent);
   font-size: 0.7rem;
   line-height: 1.4;
   text-align: center;
+}
+
+.smokePanel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.smokePrompt {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 12px;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 22%, transparent);
+  border-radius: 6px;
+  background: var(--main-bg);
+}
+
+.smokePrompt > svg {
+  color: var(--accent-color);
+}
+
+.smokePrompt input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--text-color);
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.smokePrompt button,
+.smokeFooter button,
+.smokeSectionHeader button {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+  border-radius: 4px;
+  padding: 0 8px;
+  color: var(--text-color);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.smokePrompt button {
+  border-color: var(--button-bg);
+  color: var(--button-text);
+  background: var(--button-bg);
+}
+
+.smokePrompt button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.smokeForm {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 4px 12px 12px;
+}
+
+.smokeForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: color-mix(in srgb, var(--text-color) 68%, transparent);
+  font-size: 0.75rem;
+}
+
+.smokeForm label input,
+.smokeForm label textarea,
+.smokeStep select,
+.smokeStep input,
+.smokeResult input {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+  border-radius: 4px;
+  outline: 0;
+  color: var(--text-color);
+  background: var(--main-bg);
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.smokeForm label input,
+.smokeStep select,
+.smokeStep input,
+.smokeResult input {
+  height: 32px;
+  padding: 0 8px;
+}
+
+.smokeForm label textarea {
+  padding: 8px;
+  resize: vertical;
+}
+
+.smokeForm label input:focus,
+.smokeForm label textarea:focus,
+.smokeStep select:focus,
+.smokeStep input:focus,
+.smokeResult input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.jsonInput {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem !important;
+}
+
+.smokeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--main-bg) 72%, transparent);
+}
+
+.smokeSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.smokeStep {
+  display: grid;
+  grid-template-columns: 18px 82px minmax(90px, 1fr) minmax(70px, 0.8fr) 28px;
+  align-items: center;
+  gap: 5px;
+}
+
+.smokeStep > span {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+  font-size: 0.68rem;
+}
+
+.smokeStep button,
+.smokeResult button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  color: color-mix(in srgb, var(--text-color) 55%, transparent);
+  background: transparent;
+  cursor: pointer;
+}
+
+.smokeStep button:disabled,
+.smokeResult button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.smokeResult {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 5px;
+}
+
+.smokeFooter {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--explorer-border);
+}
+
+.smokeFooter p {
+  color: color-mix(in srgb, var(--text-color) 58%, transparent);
+  font-size: 0.72rem;
+}
+
+.dynamicWelcome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.dynamicWelcome svg {
+  margin-bottom: 10px;
+  color: var(--accent-color);
+  font-size: 24px;
+}
+
+.dynamicWelcome h2 {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.dynamicWelcome p {
+  max-width: 220px;
+  color: color-mix(in srgb, var(--text-color) 58%, transparent);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.dynamicHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid var(--explorer-border);
+}
+
+.dynamicHeader p {
+  color: var(--accent-color);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.dynamicHeader h2 {
+  margin-top: 3px;
+  font-size: 0.9rem;
+}
+
+.dynamicCopyButton,
+.dynamicFooter button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+  border-radius: 5px;
+  padding: 0 9px;
+  color: var(--text-color);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.dynamicFooter button {
+  border-color: var(--button-bg);
+  color: var(--button-text);
+  background: var(--button-bg);
+}
+
+.dynamicFooter button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dynamicForm {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.dynamicControl {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: color-mix(in srgb, var(--text-color) 68%, transparent);
+  font-size: 0.75rem;
+}
+
+.dynamicControl input,
+.dynamicControl textarea {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+  border-radius: 4px;
+  outline: 0;
+  color: var(--text-color);
+  background: var(--main-bg);
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.dynamicControl input {
+  height: 32px;
+  padding: 0 8px;
+}
+
+.dynamicControl input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-color);
+}
+
+.dynamicControl textarea {
+  min-height: 64px;
+  padding: 8px;
+  resize: vertical;
+}
+
+.dynamicControl input:focus,
+.dynamicControl textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.dynamicObject {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+  border-radius: 5px;
+}
+
+.dynamicObject legend,
+.dynamicSectionHeader span {
+  color: var(--text-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.dynamicSection {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+  border-radius: 5px;
+}
+
+.dynamicSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dynamicSectionHeader button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+  border-radius: 4px;
+  padding: 4px 7px;
+  color: var(--text-color);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.dynamicArrayItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.dynamicArrayItemBody {
+  min-width: 0;
+}
+
+.dynamicRemoveButton {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  color: color-mix(in srgb, var(--text-color) 55%, transparent);
+  background: transparent;
+  cursor: pointer;
+}
+
+.dynamicEmpty {
+  color: color-mix(in srgb, var(--text-color) 55%, transparent);
+  font-size: 0.72rem;
+}
+
+.dynamicFooter {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--explorer-border);
+}
+
+.dynamicFooter p {
+  color: color-mix(in srgb, var(--text-color) 58%, transparent);
+  font-size: 0.72rem;
 }
 
 @media screen and (max-width: 900px) {

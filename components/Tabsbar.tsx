@@ -72,6 +72,14 @@ const Tabsbar = () => {
           <Tab icon="/logos/html_icon.svg" filename="about.html" path="/about" />
           <Tab icon="/logos/css_icon.svg" filename="contact.css" path="/contact" />
           <Tab icon="/logos/js_icon.svg" filename="projects.js" path="/projects" />
+          <Tab icon="/logos/json_icon.svg" filename="smoke-test.json" path="/smoke-testing" />
+          <Tab icon="/logos/react_icon.svg" filename="smoke-chat.tsx" path="/smoke-testing/chat" />
+          <Tab
+            icon="/logos/vscode_icon.svg"
+            filename="browser.vnc"
+            path="/smoke-testing/chat"
+            query="view=vnc"
+          />
           {/* <Tab
             icon="/logos/json_icon.svg"
             filename="articles.json"

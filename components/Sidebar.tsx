@@ -10,6 +10,7 @@ import {
   VscCode,
   VscFiles,
   VscEdit,
+  VscBeaker,
 } from 'react-icons/vsc';
 
 import styles from '@/styles/Sidebar.module.css';
@@ -18,6 +19,7 @@ const sidebarTopItems = [
   { Icon: VscFiles, path: '/' },
   { Icon: VscGithubAlt, path: '/github' },
   { Icon: VscCode, path: '/projects' },
+  { Icon: VscBeaker, path: '/smoke-testing' },
   { Icon: VscEdit, path: '/articles' },
   { Icon: VscMail, path: '/contact' },
 ];

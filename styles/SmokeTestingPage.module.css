@@ -1,0 +1,308 @@
+.page {
+  width: 100%;
+  min-height: 100%;
+  background: var(--main-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 32px 56px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.iconWrapper {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(var(--accent-color-rgb), 0.24);
+  border-radius: 10px;
+  color: var(--accent-color);
+  background: rgba(var(--accent-color-rgb), 0.08);
+}
+
+.header h1 {
+  margin: 2px 0 6px;
+  font-size: 28px;
+  color: var(--text-color);
+}
+
+.header p {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-size: 11px !important;
+  color: var(--accent-color) !important;
+}
+
+.generator {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 1px solid var(--explorer-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.sparkle {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: var(--accent-color);
+}
+
+.generator input,
+.formGrid input,
+.formGrid textarea,
+.step input,
+.step select,
+.result input {
+  width: 100%;
+  border: 1px solid var(--explorer-border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--main-bg);
+  color: var(--text-color);
+  font: inherit;
+}
+
+.generator input {
+  height: 38px;
+  padding: 0 10px;
+  border: none;
+}
+
+.generator input:focus,
+.formGrid input:focus,
+.formGrid textarea:focus,
+.step input:focus,
+.step select:focus,
+.result input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.generator button,
+.primaryButton,
+.secondaryButton,
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--explorer-border);
+  border-radius: 6px;
+  height: 38px;
+  padding: 0 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.generator button,
+.primaryButton {
+  border-color: rgba(var(--accent-color-rgb), 0.5);
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.generator button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.section {
+  margin-bottom: 14px;
+  border: 1px solid var(--explorer-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.sectionHeader {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--explorer-border);
+}
+
+.sectionHeader h2 {
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.sectionHeader > span {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 12px;
+}
+
+.addButton,
+.secondaryButton {
+  height: 32px;
+  background: transparent;
+  color: var(--text-color);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 16px;
+}
+
+.formGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+}
+
+.formGrid input,
+.formGrid textarea {
+  padding: 10px;
+}
+
+.formGrid textarea {
+  resize: vertical;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.codeInput {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.stepList,
+.resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.step,
+.result {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+}
+
+.step {
+  grid-template-columns: 28px 120px 1fr minmax(120px, 0.7fr) 32px;
+}
+
+.result {
+  grid-template-columns: 1fr 32px;
+}
+
+.stepNumber {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(var(--accent-color-rgb), 0.12);
+  color: var(--accent-color);
+  font-size: 12px;
+}
+
+.step input,
+.step select,
+.result input {
+  height: 38px;
+  padding: 0 9px;
+}
+
+.removeButton {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.removeButton:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f14c4c;
+}
+
+.removeButton:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.actions {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+}
+
+.actions p {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+.actions > div {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.primaryButton,
+.secondaryButton {
+  height: 38px;
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 24px 16px 40px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fullWidth {
+    grid-column: 1;
+  }
+
+  .step {
+    grid-template-columns: 28px 100px 1fr 32px;
+  }
+
+  .step input:nth-of-type(2) {
+    grid-column: 3;
+  }
+
+  .actions {
+    align-items: flex-end;
+  }
+}

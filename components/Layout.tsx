@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { VscComment, VscClose } from 'react-icons/vsc';
+import { VscClose, VscComment } from 'react-icons/vsc';
 
 import Titlebar from '@/components/Titlebar';
 import Sidebar from '@/components/Sidebar';
@@ -14,6 +14,7 @@ import CommandPalette from '@/components/CommandPalette';
 
 import styles from '@/styles/Layout.module.css';
 import Chat from './Chat';
+import LiveBrowser from './LiveBrowser';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -27,6 +28,7 @@ const Layout = ({ children }: LayoutProps) => {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [browserUrl, setBrowserUrl] = useState('https://demoqa.com');
   const [chordKey, setChordKey] = useState<string | null>(null);
   const resizeRef = useRef<{
     pane: 'explorer' | 'chat';
@@ -121,6 +123,17 @@ const Layout = ({ children }: LayoutProps) => {
   }, [pathname]);
 
   useEffect(() => {
+    const openBrowser = (event: Event) => {
+      const customEvent = event as CustomEvent<{ url?: string }>;
+      setBrowserUrl(customEvent.detail?.url || 'https://demoqa.com');
+      setIsMobileChatOpen(true);
+    };
+
+    window.addEventListener('smoke-browser-open', openBrowser);
+    return () => window.removeEventListener('smoke-browser-open', openBrowser);
+  }, []);
+
+  useEffect(() => {
     const navigationRoutes: Record<string, string> = {
       'h': '/',
       'a': '/about',
@@ -129,6 +142,7 @@ const Layout = ({ children }: LayoutProps) => {
       'c': '/contact',
       'g': '/github',
       's': '/settings',
+      'm': '/smoke-testing',
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -178,59 +192,79 @@ const Layout = ({ children }: LayoutProps) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [toggleTerminal, openCommandPalette, chordKey, router, isCommandPaletteOpen]);
 
+  const isSmokeTestingRoute =
+    pathname === '/smoke-testing' ||
+    pathname.startsWith('/smoke-testing/');
+  const isSmokeChatRoute = pathname === '/smoke-testing/chat';
+
   return (
     <div className={styles.layout}>
       <Titlebar onOpenCommandPalette={openCommandPalette} />
       <div className={styles.main} data-main-panel>
         <Sidebar />
-        <div className={styles.explorerPane} style={{ width: explorerWidth }}>
-          <Explorer />
-        </div>
-        <div
-          className={styles.splitter}
-          role="separator"
-          aria-label="Resize Explorer"
-          aria-orientation="vertical"
-          aria-valuenow={explorerWidth}
-          aria-valuemin={150}
-          aria-valuemax={420}
-          tabIndex={0}
-          onPointerDown={(event) => startResize(event, 'explorer')}
-          onPointerMove={continueResize}
-          onPointerUp={stopResize}
-          onPointerCancel={stopResize}
-          onKeyDown={(event) => handleResizeKeyDown(event, 'explorer')}
-        />
+        {!isSmokeChatRoute && (
+          <>
+            <div className={styles.explorerPane} style={{ width: explorerWidth }}>
+              <Explorer />
+            </div>
+            <div
+              className={styles.splitter}
+              role="separator"
+              aria-label="Resize Explorer"
+              aria-orientation="vertical"
+              aria-valuenow={explorerWidth}
+              aria-valuemin={150}
+              aria-valuemax={420}
+              tabIndex={0}
+              onPointerDown={(event) => startResize(event, 'explorer')}
+              onPointerMove={continueResize}
+              onPointerUp={stopResize}
+              onPointerCancel={stopResize}
+              onKeyDown={(event) => handleResizeKeyDown(event, 'explorer')}
+            />
+          </>
+        )}
         <div className={styles.editorContainer}>
           <Tabsbar />
           <div className={styles.editorWithTerminal}>
-            <main id="main-editor" className={styles.content}>
+            <main
+              id="main-editor"
+              className={`${styles.content} ${isSmokeTestingRoute ? styles.smokeTestingContent : ''}`}
+            >
               {children}
             </main>
             {isTerminalOpen && <Terminal onToggle={toggleTerminal} />}
           </div>
         </div>
-        <div
-          className={`${styles.splitter} ${styles.chatSplitter}`}
-          role="separator"
-          aria-label="Resize chat"
-          aria-orientation="vertical"
-          aria-valuenow={chatWidth}
-          aria-valuemin={220}
-          aria-valuemax={420}
-          tabIndex={0}
-          onPointerDown={(event) => startResize(event, 'chat')}
-          onPointerMove={continueResize}
-          onPointerUp={stopResize}
-          onPointerCancel={stopResize}
-          onKeyDown={(event) => handleResizeKeyDown(event, 'chat')}
-        />
-        <div
-          className={`${styles.chatPane} ${isMobileChatOpen ? styles.mobileChatOpen : ''}`}
-          style={{ width: chatWidth }}
-        >
-          <Chat onClose={() => setIsMobileChatOpen(false)} />
-        </div>
+        {!isSmokeChatRoute && (
+          <>
+            <div
+              className={`${styles.splitter} ${styles.chatSplitter}`}
+              role="separator"
+              aria-label="Resize chat"
+              aria-orientation="vertical"
+              aria-valuenow={chatWidth}
+              aria-valuemin={220}
+              aria-valuemax={420}
+              tabIndex={0}
+              onPointerDown={(event) => startResize(event, 'chat')}
+              onPointerMove={continueResize}
+              onPointerUp={stopResize}
+              onPointerCancel={stopResize}
+              onKeyDown={(event) => handleResizeKeyDown(event, 'chat')}
+            />
+            <div
+              className={`${styles.chatPane} ${isMobileChatOpen ? styles.mobileChatOpen : ''}`}
+              style={{ width: chatWidth }}
+            >
+              {isSmokeTestingRoute ? (
+                <LiveBrowser initialUrl={browserUrl} />
+              ) : (
+                <Chat onClose={() => setIsMobileChatOpen(false)} />
+              )}
+            </div>
+          </>
+        )}
         <button
           className={styles.mobileChatButton}
           type="button"

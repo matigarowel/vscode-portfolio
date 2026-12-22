@@ -27,6 +27,11 @@ const explorerItems = [
     icon: '/logos/js_icon.svg',
   },
   {
+    name: 'smoke-test.json',
+    path: '/smoke-testing',
+    icon: '/logos/json_icon.svg',
+  },
+  {
     name: 'articles.json',
     path: '/articles',
     icon: '/logos/json_icon.svg',

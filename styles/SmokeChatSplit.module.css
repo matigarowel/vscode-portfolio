@@ -1,0 +1,56 @@
+.workspace {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--main-bg);
+}
+
+.chatPane,
+.browserPane {
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.chatPane {
+  overflow: hidden;
+  border-right: 0;
+}
+
+.browserPane {
+  overflow: hidden;
+}
+
+.splitter {
+  position: relative;
+  z-index: 2;
+  width: 4px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+  background: var(--explorer-border);
+}
+
+.splitter::after {
+  position: absolute;
+  inset: 0 -2px;
+  background: transparent;
+  content: '';
+}
+
+.splitter:hover,
+.splitter:focus-visible,
+.splitter:active {
+  background: var(--accent-color);
+}
+
+@media screen and (max-width: 600px) {
+  .chatPane {
+    min-width: 180px;
+  }
+}

@@ -40,3 +40,34 @@ body {
 a {
   text-decoration: none;
 }
+
+.hitl-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.hitl-tab,
+.hitl-tab-active {
+  flex: 0 0 auto;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hitl-tab-active {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.hitl-step-navigation {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}

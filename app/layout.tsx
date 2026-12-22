@@ -61,8 +61,8 @@ export default function RootLayout({
       </head>
       <body style={{ overflow: 'hidden' }}>
         <Layout>{children}</Layout>
-        {gaMeasurementId && <GoogleAnalytics gaId={gaMeasurementId} />}
-        {clarityProjectId && (
+        {process.env.NODE_ENV === 'production' && gaMeasurementId && <GoogleAnalytics gaId={gaMeasurementId} />}
+        {process.env.NODE_ENV === 'production' && clarityProjectId && (
           <Script
             id="microsoft-clarity"
             strategy="afterInteractive"

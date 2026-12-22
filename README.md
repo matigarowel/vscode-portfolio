@@ -27,6 +27,8 @@ To enable Microsoft Clarity, set `NEXT_PUBLIC_CLARITY_PROJECT_ID` to your Clarit
 
 The chat panel embeds Langflow directly. If the flow requires an API key, set `NEXT_PUBLIC_LANGFLOW_API_KEY` in `.env.local`. This key is sent to the browser by the embedded chat, so use a key intended for public client-side use and restrict it appropriately.
 
+The live browser uses [mcp-browser](https://github.com/korals-ai/mcp-browser). Copy `.env.example` to `.env.local`, keep the find settings empty for literal matching, and set `NEXT_PUBLIC_BROWSER_VIEWER_URL` to the public or local URL of the browser server.
+
 ## Running Development Server
 
 ```bash

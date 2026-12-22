@@ -1,4 +1,5 @@
 services:
+
   portfolio-app:
     image: matigarowel10/portfolio:app
     container_name: portfolio-app
@@ -6,8 +7,6 @@ services:
       - .env.local
     build:
       context: .
-      args:
-        NEXT_PUBLIC_GITHUB_USERNAME: matigarowel
     restart: unless-stopped
     ports:
       - "3006:3000"
